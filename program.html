@@ -8,6 +8,7 @@
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./style.css">
   <script src="./scroll-reveal.js" defer></script>
+  <script src="./posters.js" defer></script>
   <title>詳細プログラム｜廣川真男先生の最終講義</title>
 </head>
 <body>
@@ -68,23 +69,19 @@
 
     <section class="container content-section" id="posters" aria-labelledby="posters-title">
       <h2 id="posters-title">ポスター発表一覧</h2>
-      <div class="section-body">
-        <p>以下は掲載形式を確認するための架空の発表例です。</p>
-        <article class="section-body">
-          <h3>量子ラビ模型における光と物質の相互作用</h3>
-          <dl class="details-list">
-            <div><dt>所属</dt><dd>サンプル大学 数理物理研究室</dd></div>
-            <div><dt>著者</dt><dd>見本 著者A</dd></div>
-          </dl>
-        </article>
-        <article class="section-body">
-          <h3>超伝導量子回路によるスピン・ボソン模型のシミュレーション</h3>
-          <dl class="details-list">
-            <div><dt>所属</dt><dd>サンプル大学 量子情報研究室</dd></div>
-            <div><dt>著者</dt><dd>見本 著者B、見本 著者C</dd></div>
-          </dl>
-        </article>
+      <div class="section-body" id="poster-list" data-source="./posters.json">
+        <p id="poster-status" role="status" hidden></p>
+        <noscript><p><a href="./posters.json">ポスター発表データ（JSON）</a></p></noscript>
       </div>
+      <template id="poster-entry">
+        <article class="section-body">
+          <h3></h3>
+          <dl class="details-list">
+            <div><dt>所属</dt><dd data-field="affiliation"></dd></div>
+            <div><dt>著者</dt><dd data-field="authors"></dd></div>
+          </dl>
+        </article>
+      </template>
     </section>
   </main>
 </body>
