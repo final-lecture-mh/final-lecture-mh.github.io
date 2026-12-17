@@ -1,3 +1,20 @@
+@font-face {
+  font-family: "Noto Serif JP Web";
+  src: url("./assets/noto-serif-jp.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif JP Extended";
+  src: url("./assets/noto-serif-jp-extended.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+
 :root {
   color-scheme: light;
   --paper: #f5f2e9;
@@ -5,11 +22,30 @@
   --muted: #495660;
   --line: #d8d5cc;
   --accent: #805526;
-  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-  line-height: 1.7;
+  font-family: "Noto Serif JP Web", "Noto Serif JP Extended", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "IPA P明朝", serif;
+  line-height: 1.8;
   background: var(--paper);
   color: var(--ink);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111922;
+  --ink: #f3e9d8;
+  --muted: #bdc4cb;
+  --line: #3b4651;
+  --accent: #e2b77e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #111922;
+    --ink: #f3e9d8;
+    --muted: #bdc4cb;
+    --line: #3b4651;
+    --accent: #e2b77e;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -17,7 +53,7 @@
 body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .container {
   width: min(calc(100% - 3rem), 68rem);
@@ -48,8 +84,35 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 }
 
 .site-header a { text-decoration: none; }
-.site-name { font-family: var(--serif); font-weight: 700; }
+.site-name { font-weight: 700; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; }
+.theme-control:not([hidden]) { display: inline-flex; }
+
+.theme-control button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-control button + button { margin-inline-start: -1px; }
+.theme-control button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.theme-control button:hover:not([aria-pressed="true"]) { color: var(--accent); }
+.theme-control button:focus-visible { z-index: 1; }
+
+.theme-control svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .hero { border-bottom: 1px solid var(--line); }
 
@@ -68,13 +131,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .english-name {
   margin-bottom: 1rem;
   color: var(--accent);
-  font-family: Georgia, serif;
   font-size: 1rem;
   letter-spacing: .12em;
 }
 
 h1 {
-  font-family: var(--serif);
   font-size: clamp(3rem, 7.5vw, 5.75rem);
   line-height: 1.24;
   letter-spacing: .05em;
@@ -88,7 +149,6 @@ h1 {
 
 .lecture-title {
   margin-top: 1.25rem;
-  font-family: var(--serif);
   font-size: clamp(1.1rem, 2.4vw, 1.55rem);
   font-weight: 700;
 }
@@ -111,10 +171,11 @@ h1 {
 .hero-copy .action-link { margin-top: 1.5rem; }
 .action-link:hover { background: var(--paper); color: var(--ink); }
 
-.hero-art {
+.hero-art { min-width: 0; }
+
+.hero-art img {
   display: block;
   width: 100%;
-  min-width: 0;
   height: auto;
 }
 
@@ -127,8 +188,12 @@ h1 {
 
 .content-section + .content-section { border-top: 1px solid var(--line); }
 
-h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3.3vw, 2rem); }
+h2 { font-size: clamp(1.5rem, 3.3vw, 2rem); }
 h3 { font-size: 1.125rem; }
+
+.lecture-section h2 { grid-column: 1 / -1; }
+.lecture-section h2 span { white-space: nowrap; }
+.lecture-section .section-body { align-content: start; }
 
 .section-body { display: grid; gap: 1rem; }
 .time-range { white-space: nowrap; }
@@ -166,4 +231,5 @@ address { font-style: normal; overflow-wrap: anywhere; }
   .container { width: calc(100% - 2rem); }
   .hero-inner, .content-section { grid-template-columns: 1fr; }
   .hero-inner { gap: 1.75rem; }
+  .site-header nav { order: 1; flex-basis: 100%; }
 }

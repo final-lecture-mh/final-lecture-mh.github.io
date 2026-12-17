@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="2027年3月10日（水）、九州大学伊都キャンパスで開催する廣川真男教授の最終講義、ポスターセッション、懇親会のご案内。">
-  <meta name="theme-color" content="#f5f2e9">
   <link rel="canonical" href="https://final-lecture-mh.github.io/">
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./style.css">
   <title>廣川真男先生の最終講義</title>
 </head>
@@ -20,6 +20,17 @@
         <a href="#registration">お申し込み</a>
         <a href="#contact">お問い合わせ</a>
       </nav>
+      <div class="theme-control" role="group" aria-label="表示モード" hidden>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="ライト" title="ライト">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="ダーク" title="ダーク">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+        <button type="button" data-theme-choice="system" aria-pressed="true" aria-label="システム設定" title="システム設定">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -33,12 +44,15 @@
           <p class="hero-date"><time datetime="2027-03-10">2027年3月10日（水）</time><br>九州大学伊都キャンパス 椎木講堂</p>
           <a class="action-link" href="#registration">お申し込み <span aria-hidden="true">↓</span></a>
         </div>
-        <img class="hero-art" src="./assets/quantum-research-hero.webp" width="1448" height="1086" alt="二つの光点を包む青緑の波紋が、超伝導量子回路を思わせる銅色の配線へと続く版画調のイラスト">
+        <picture class="hero-art">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-research-hero-dark.webp">
+          <img src="./assets/quantum-research-hero.webp" width="1448" height="1086" alt="二つの光点を包む青緑の波紋が、超伝導量子回路を思わせる銅色の配線へと続く版画調のイラスト">
+        </picture>
       </div>
     </section>
 
-    <section class="container content-section" id="details" aria-labelledby="details-title">
-      <h2 id="details-title">最終講義・<wbr>ポスターセッション</h2>
+    <section class="container content-section lecture-section" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"><span>最終講義・</span><wbr><span>ポスターセッション</span></h2>
       <div class="section-body">
         <p>長きにわたり九州大学で研究・教育に尽力された廣川真男教授の最終講義を開催します。当日はポスターセッションと懇親会も予定しています。</p>
         <dl class="details-list">
@@ -51,6 +65,8 @@
             </dd>
           </div>
         </dl>
+      </div>
+      <div class="section-body">
         <h3>プログラム</h3>
         <ol class="schedule">
           <li><time datetime="13:00">13:00</time><div>開会あいさつ</div></li>

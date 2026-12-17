@@ -11,6 +11,8 @@ Homepage of the final lecture of Prof. Masao Hirokawa.
 
 開催日時、会場、演題、参加方法が確認できたら、`index.html` の「開催概要」を更新します。配色やレイアウトは `style.css` にあります。
 
+書体には [Google Fonts の Noto Serif JP](https://fonts.google.com/specimen/Noto+Serif+JP) を使用しています。Web フォントとライセンスは `assets` にあります。
+
 ポスター発表は `program.html` の「ポスター発表一覧」で編集します。発表ごとに `article` を1つ置き、タイトル・所属・著者を記入してください。正式な発表一覧を掲載する際は、見本の発表とその案内文を差し替えてください。
 
 このフォルダで次を実行し、ブラウザーで <http://localhost:8000/> を開きます。
