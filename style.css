@@ -182,8 +182,8 @@ h1 {
 
 .content-section {
   display: grid;
-  grid-template-columns: 1fr 2.1fr;
-  gap: 1.25rem 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   padding-block: clamp(2rem, 5vw, 3.25rem);
 }
 
@@ -192,7 +192,6 @@ h1 {
 h2 { font-size: clamp(1.5rem, 3.3vw, 2rem); }
 h3 { font-size: 1.125rem; }
 
-.home-page .content-section { grid-template-columns: 1fr; }
 .lecture-section h2 span { white-space: nowrap; }
 
 .section-body { display: grid; gap: 1rem; }
@@ -223,9 +222,17 @@ address { font-style: normal; overflow-wrap: anywhere; }
 .related-list { list-style: none; padding: 0; }
 .related-list li + li { margin-top: .65rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .content-section.is-revealed { animation: reveal-section .4s ease-out; }
+
+  @keyframes reveal-section {
+    from { opacity: .65; transform: translateY(.5rem); }
+  }
+}
+
 @media (max-width: 42rem) {
   .container { width: calc(100% - 2rem); }
-  .hero-inner, .content-section { grid-template-columns: 1fr; }
+  .hero-inner { grid-template-columns: 1fr; }
   .hero-inner { gap: 1.75rem; }
   .site-header nav { order: 1; flex-basis: 100%; }
 }
