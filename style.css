@@ -202,10 +202,8 @@ h3 { font-size: 1.125rem; }
   grid-template-columns: minmax(5rem, 1fr) 3fr;
   gap: .75rem;
   padding-block: .75rem;
-  border-bottom: 1px solid var(--line);
 }
 
-.details-list > div:first-child { border-top: 1px solid var(--line); }
 .details-list dt { font-weight: 700; }
 .details-list dd { color: var(--muted); }
 
@@ -216,10 +214,8 @@ h3 { font-size: 1.125rem; }
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: .75rem;
   padding-block: .6rem;
-  border-bottom: 1px solid var(--line);
 }
 
-.schedule li:first-child { border-top: 1px solid var(--line); }
 .schedule time { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .schedule-note { color: var(--muted); font-size: .9rem; }
 address { font-style: normal; overflow-wrap: anywhere; }
