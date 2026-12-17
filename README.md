@@ -13,7 +13,7 @@ Homepage of the final lecture of Prof. Masao Hirokawa.
 
 書体には [Google Fonts の Noto Serif JP](https://fonts.google.com/specimen/Noto+Serif+JP) を使用しています。Web フォントとライセンスは `assets` にあります。
 
-最終講義・ポスターセッションの当日プログラムは `index.html` と `program.html` の両方で更新します。
+ヘッダーのメニューと最終講義・ポスターセッションの当日プログラムは、`index.html` と `program.html` の両方で更新します。
 
 ポスター発表一覧は [posters.json](posters.json) の `posters` に、掲載順で記入します。発表ごとに `title`（タイトル）、`affiliation`（所属）、`authors`（著者名の配列）を指定します。正式な発表に差し替える際は `sample` を `false` にすると、見本の案内文が消えます。発表一覧を準備中と表示するには `posters` を空の配列 `[]` にします。
 
