@@ -191,9 +191,8 @@ h1 {
 h2 { font-size: clamp(1.5rem, 3.3vw, 2rem); }
 h3 { font-size: 1.125rem; }
 
-.lecture-section h2 { grid-column: 1 / -1; }
+.lecture-section { grid-template-columns: 1fr; }
 .lecture-section h2 span { white-space: nowrap; }
-.lecture-section .section-body { align-content: start; }
 
 .section-body { display: grid; gap: 1rem; }
 .time-range { white-space: nowrap; }
