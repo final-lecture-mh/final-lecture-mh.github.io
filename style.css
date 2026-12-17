@@ -51,6 +51,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+body { font-size: 1.125rem; }
 a { color: inherit; text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -217,7 +218,7 @@ h3 { font-size: 1.125rem; }
 }
 
 .schedule time { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-.schedule-note { color: var(--muted); font-size: .9rem; }
+.schedule-note { color: var(--muted); font-size: 1rem; }
 address { font-style: normal; overflow-wrap: anywhere; }
 .related-list { list-style: none; padding: 0; }
 .related-list li + li { margin-top: .65rem; }
