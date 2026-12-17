@@ -14,7 +14,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body, h1, h2, p, dl, dd, ul { margin: 0; }
+body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -82,18 +82,30 @@ h1 {
   font-size: clamp(1.35rem, 3.7vw, 2.65rem);
 }
 
-.hero-link {
+.lecture-title {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+}
+
+.lecture-title span { display: block; font-size: .85em; }
+.hero-date { margin-top: 1rem; color: var(--muted); }
+
+.action-link {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 2rem;
-  padding: .65rem 1rem;
+  padding: .7rem 1rem;
   border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-size: .875rem;
   text-decoration: none;
 }
 
-.hero-link:hover { background: var(--ink); color: var(--paper); }
+.hero-copy .action-link { margin-top: 1.5rem; }
+.action-link:hover { background: var(--paper); color: var(--ink); }
 
 .hero-art {
   position: relative;
@@ -124,6 +136,10 @@ h1 {
 .content-section + .content-section { border-top: 1px solid var(--line); }
 
 h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3.3vw, 2rem); }
+h3 { font-size: 1.125rem; }
+
+.section-body { display: grid; gap: 1rem; }
+.time-range { white-space: nowrap; }
 
 .details-list > div {
   display: grid;
@@ -136,6 +152,21 @@ h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3.3vw, 2rem); }
 .details-list > div:first-child { border-top: 1px solid var(--line); }
 .details-list dt { font-weight: 700; }
 .details-list dd { color: var(--muted); }
+
+.schedule { list-style: none; padding: 0; }
+
+.schedule li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: .75rem;
+  padding-block: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule li:first-child { border-top: 1px solid var(--line); }
+.schedule time { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.schedule-note { color: var(--muted); font-size: .9rem; }
+address { font-style: normal; overflow-wrap: anywhere; }
 .related-list { list-style: none; padding: 0; }
 .related-list li + li { margin-top: .65rem; }
 
