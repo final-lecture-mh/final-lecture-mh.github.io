@@ -17,7 +17,7 @@
       <nav aria-label="ページ内メニュー">
         <a href="#details">講義・ポスター</a>
         <a href="#reception">懇親会</a>
-        <a href="#registration">お申し込み</a>
+        <a href="#registration">お申込み</a>
         <a href="#contact">お問い合わせ</a>
       </nav>
       <div class="theme-control" role="group" aria-label="表示モード" hidden>
@@ -34,7 +34,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="home-page">
     <section class="hero" aria-labelledby="page-title">
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -42,7 +42,7 @@
           <h1 id="page-title"><span class="lecturer">廣川真男先生の</span>最終講義</h1>
           <p class="lecture-title">量子科学と計算機科学の「あわい」を旅して<span>～日立製作所での夢を九大で～</span></p>
           <p class="hero-date"><time datetime="2027-03-10">2027年3月10日（水）</time><br><a href="https://www.kyushu-u.ac.jp/ja/campus/ito/">九州大学伊都キャンパス</a> <a href="https://shiiki-hall.kyushu-u.ac.jp/access/">椎木講堂</a></p>
-          <a class="action-link" href="#registration">お申し込み <span aria-hidden="true">↓</span></a>
+          <a class="action-link" href="#registration">お申込み <span aria-hidden="true">↓</span></a>
         </div>
         <picture class="hero-art">
           <source media="(prefers-color-scheme: dark)" srcset="./assets/quantum-research-hero-dark.webp">
@@ -55,8 +55,15 @@
       <h2 id="details-title"><span>最終講義・</span><wbr><span>ポスターセッション</span></h2>
       <ol class="schedule">
         <li><time datetime="13:00">13:00</time><div>開会あいさつ</div></li>
-        <li><time datetime="13:10">13:10</time><div>最終講義 <p class="schedule-note"><a href="https://shiiki-hall.kyushu-u.ac.jp/facility/heimenzu2.pdf">椎木講堂 第4講義室（平面図 PDF）</a></p></div></li>
-        <li><time datetime="15:10">15:10</time><div>移動</div></li>
+        <li>
+          <time datetime="13:10">13:10</time>
+          <div>
+            廣川真男教授最終講義
+            <p>量子科学と計算機科学の「あわい」を旅して～日立製作所での夢を九大で～</p>
+            <p class="schedule-note"><a href="https://shiiki-hall.kyushu-u.ac.jp/facility/heimenzu2.pdf">椎木講堂 第4講義室（平面図 PDF）</a></p>
+          </div>
+        </li>
+        <li><time datetime="15:10">15:10</time><div>休憩</div></li>
         <li>
           <time datetime="15:15">15:15</time>
           <div>
@@ -87,11 +94,11 @@
     </section>
 
     <section class="container content-section" id="registration" aria-labelledby="registration-title">
-      <h2 id="registration-title">お申し込み</h2>
+      <h2 id="registration-title">お申込み</h2>
       <div class="section-body">
-        <p>参加登録フォームからお申し込みください。最終講義は当日参加も可能です。</p>
-        <p>懇親会に参加される方は <strong><time datetime="2027-02-24">2027年2月24日（水）</time>まで</strong>にお申し込みください。定員に達し次第、受付を締め切ります。</p>
-        <p>記念品代や廣川先生へのメッセージのみのお申し込みも、このフォームで受け付けています。</p>
+        <p>参加登録フォームからお申込みください。最終講義は当日参加も可能です。</p>
+        <p>懇親会に参加される方は <strong><time datetime="2027-02-24">2027年2月24日（水）</time>まで</strong>にお申込みください。定員に達し次第、受付を締め切ります。</p>
+        <p>記念品代や廣川先生へのメッセージのみのお申込みも、このフォームで受け付けています。</p>
         <div><a class="action-link" href="https://forms.cloud.microsoft/r/GgB7ffsXst">参加登録フォームを開く <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
