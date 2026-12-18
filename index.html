@@ -129,7 +129,7 @@
       <address>
         廣川真男教授最終講義実行委員会事務局<br>
         谷本輝夫・日髙建<br>
-        final-lecture-mh [at] googlegroups.com<br>
+        <span id="contact-email">final-lecture-mh [at] googlegroups.com</span><br>
         <small>送信時は [at] を @ に置き換えてください。</small>
       </address>
     </section>
@@ -145,5 +145,12 @@
   <footer class="site-footer">
     <p class="container">© 2027 廣川真男教授最終講義実行委員会</p>
   </footer>
+  <script>
+    const contactEmail = document.getElementById("contact-email");
+    const emailLink = document.createElement("a");
+    emailLink.textContent = contactEmail.textContent;
+    emailLink.href = "mailto:" + contactEmail.textContent.trim().replace(" [at] ", "@");
+    contactEmail.replaceChildren(emailLink);
+  </script>
 </body>
 </html>
