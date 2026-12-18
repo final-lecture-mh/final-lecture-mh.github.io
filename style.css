@@ -208,6 +208,7 @@ h3 { font-size: 1.125rem; }
 .lecture-section h2 span { white-space: nowrap; }
 
 .section-body { display: grid; gap: 1rem; }
+[data-registration-live][hidden] { display: none; }
 .time-range { white-space: nowrap; }
 
 .details-list > div {

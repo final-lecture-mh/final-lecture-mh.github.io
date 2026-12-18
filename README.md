@@ -15,6 +15,8 @@ Homepage of the final lecture of Prof. Masao Hirokawa.
 
 ヘッダーのメニューと最終講義・ポスターセッションの当日プログラムは、`index.html` と `program.html` の両方で更新します。日時や会場が変わる場合は `final-lecture.ics` と `index.html` のイベント構造化データも確認します。
 
+参加登録の受付開始時刻は `registration.js` で日本時間を指定します。開始時刻を変更する場合は、`index.html` の「お申込み」にある準備中の文面も更新します。
+
 ポスター発表一覧は [posters.json](posters.json) の `posters` に、掲載順で記入します。`posters` が空の配列 `[]` のときは「発表一覧は準備中です」と表示します。正式な発表を追加するときの記入例は次のとおりです。
 
 ```json
