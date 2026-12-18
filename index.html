@@ -85,7 +85,7 @@
         <div class="hero-copy">
           <p class="english-name" lang="en">Masao Hirokawa</p>
           <h1 id="page-title"><span class="lecturer">廣川真男教授の</span>最終講義</h1>
-          <p class="lecture-title">量子科学と計算機科学の<wbr><span class="keep-together">「あわい」を旅して</span><span class="lecture-subtitle">〜日立製作所での夢を九大で〜</span></p>
+          <p class="lecture-title">量子科学と計算機科学の<wbr><span class="keep-together">「あわい」を旅して</span><span class="lecture-subtitle keep-together">〜日立製作所での夢を九大で〜</span></p>
           <p class="hero-date">
             <time datetime="2027-03-10">2027年3月10日（水）</time><br>
             <span class="time-range"><time datetime="12:30">12:30</time>開場／<time datetime="13:00">13:00</time>開会</span><br>
@@ -109,11 +109,11 @@
           <time datetime="13:00">13:00</time>
           <div>開会あいさつ <p class="schedule-note">九州大学　副学長・理事　井上弘士　教授</p></div>
         </li>
-        <li>
+        <li class="schedule-lecture">
           <time datetime="13:10">13:10</time>
           <div>
             廣川真男教授の最終講義
-            <p>量子科学と計算機科学の<wbr><span class="keep-together">「あわい」を旅して</span>〜日立製作所での夢を九大で〜</p>
+            <p class="schedule-talk-title">量子科学と計算機科学の<wbr><span class="keep-together">「あわい」を旅して</span><wbr><span class="keep-together">〜日立製作所での夢を九大で〜</span></p>
             <p class="schedule-note"><a href="https://shiiki-hall.kyushu-u.ac.jp/facility/heimenzu2.pdf" rel="noopener">椎木講堂 第4講義室<wbr><span class="keep-together">（平面図 PDF）</span></a></p>
           </div>
         </li>
@@ -123,6 +123,7 @@
           <div>
             ポスターセッション
             <p class="schedule-note"><a href="https://shiiki-hall.kyushu-u.ac.jp/facility/heimenzu2.pdf" rel="noopener">椎木講堂 2階北ホワイエ<wbr><span class="keep-together">（平面図 PDF）</span></a></p>
+            <p class="schedule-note">廣川研究室の学生や発表を希望される皆様によるポスター発表を行います。</p>
             <p class="schedule-note"><a href="./program.html#poster-registration">ポスター発表をご希望の方へ</a></p>
             <p class="schedule-note"><a href="./program.html">詳細プログラムを見る</a></p>
           </div>
@@ -162,8 +163,7 @@
       <address>
         廣川真男教授最終講義実行委員会事務局<br>
         谷本輝夫・日髙建<br>
-        <span id="contact-email">final-lecture-mh [at] googlegroups.com</span><br>
-        <small>送信時は [at] を @ に置き換えてください。</small>
+        <span id="contact-email">final-lecture-mh [at] googlegroups.com</span><span id="contact-email-hint"><br><small>送信時は [at] を @ に置き換えてください。</small></span>
       </address>
     </section>
 
@@ -181,9 +181,11 @@
   <script>
     const contactEmail = document.getElementById("contact-email");
     const emailLink = document.createElement("a");
-    emailLink.textContent = contactEmail.textContent;
-    emailLink.href = "mailto:" + contactEmail.textContent.trim().replace(" [at] ", "@");
+    const address = contactEmail.textContent.trim().replace(" [at] ", "@");
+    emailLink.textContent = address;
+    emailLink.href = "mailto:" + address;
     contactEmail.replaceChildren(emailLink);
+    document.getElementById("contact-email-hint").hidden = true;
   </script>
 </body>
 </html>

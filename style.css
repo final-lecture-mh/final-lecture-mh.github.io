@@ -257,3 +257,9 @@ address { font-style: normal; overflow-wrap: anywhere; }
   .hero-inner { gap: 1.75rem; }
   .site-header nav { order: 1; flex-basis: 100%; }
 }
+
+@media (max-width: 22.5rem) {
+  .schedule-lecture > div { display: contents; }
+  .schedule-talk-title { grid-column: 1 / -1; }
+  .schedule-lecture .schedule-note { grid-column: 2; }
+}
