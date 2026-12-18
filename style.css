@@ -208,7 +208,8 @@ h3 { font-size: 1.125rem; }
 .lecture-section h2 span { white-space: nowrap; }
 
 .section-body { display: grid; gap: 1rem; }
-[data-registration-live][hidden] { display: none; }
+:root:not([data-registration-closed]) [data-registration-pending],
+:root[data-registration-closed] [data-registration-live] { display: none; }
 .time-range { white-space: nowrap; }
 
 .details-list > div {
