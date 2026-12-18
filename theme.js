@@ -23,6 +23,12 @@
       darkImage.media = { system: systemDark, light: "not all", dark: "all" }[theme];
     }
 
+    for (const meta of document.querySelectorAll('meta[name="theme-color"][data-scheme]')) {
+      const scheme = meta.dataset.scheme;
+      const override = theme === scheme ? "all" : "not all";
+      meta.setAttribute("media", theme === "system" ? `(prefers-color-scheme: ${scheme})` : override);
+    }
+
     for (const button of document.querySelectorAll("[data-theme-choice]")) {
       button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
     }
@@ -33,6 +39,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const control = document.querySelector(".theme-control");
     applyTheme();
+    if (!control) return;
     control.hidden = false;
 
     control.addEventListener("click", (event) => {

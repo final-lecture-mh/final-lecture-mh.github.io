@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Final Lecture MH//Lecture Calendar//JA
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20270310-final-lecture@final-lecture-mh.github.io
+DTSTAMP:20261218T070748Z
+DTSTART:20270310T040000Z
+DTEND:20270310T074500Z
+SUMMARY:廣川真男教授の最終講義・ポスターセッション
+LOCATION:九州大学伊都キャンパス 椎木講堂
+DESCRIPTION:12:30開場。最終講義は13:10から椎木講堂 第4講義
+ 室。ポスターセッションは15:15から2階北ホワイエ。
+URL:https://final-lecture-mh.github.io/program.html
+END:VEVENT
+END:VCALENDAR

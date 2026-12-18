@@ -7,6 +7,15 @@
 }
 
 @font-face {
+  font-family: "Noto Serif JP Common";
+  src: url("./assets/noto-serif-jp-common.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
   font-family: "Noto Serif JP Extended";
   src: url("./assets/noto-serif-jp-extended.woff2") format("woff2");
   font-style: normal;
@@ -22,7 +31,7 @@
   --muted: #495660;
   --line: #d8d5cc;
   --accent: #805526;
-  font-family: "Noto Serif JP Web", "Noto Serif JP Extended", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "IPA P明朝", serif;
+  font-family: "Noto Serif JP Web", "Noto Serif JP Common", "Noto Serif JP Extended", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "IPA P明朝", serif;
   line-height: 1.8;
   background: var(--paper);
   color: var(--ink);
@@ -86,7 +95,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 .site-header a { text-decoration: none; }
 .site-name { font-weight: 700; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .2rem .55rem; font-size: .9375rem; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .35rem; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; }
 .theme-control:not([hidden]) { display: inline-flex; }
 
 .theme-control button {
@@ -154,7 +165,8 @@ h1 {
   font-weight: 700;
 }
 
-.lecture-title span { display: block; font-size: .85em; }
+.lecture-subtitle { display: block; font-size: .85em; }
+.keep-together { white-space: nowrap; }
 .hero-date { margin-top: 1rem; color: var(--muted); }
 
 .action-link {
@@ -170,6 +182,7 @@ h1 {
 }
 
 .hero-copy .action-link { margin-top: 1.5rem; }
+.calendar-link { display: inline-block; margin-inline-start: .75rem; font-size: .875rem; }
 .action-link:hover { background: var(--paper); color: var(--ink); }
 
 .hero-art { min-width: 0; }
